@@ -1,0 +1,15 @@
+{
+  "name": "Pinpoint Strategics",
+  "short_name": "Pinpoint",
+  "start_url": "./index.html",
+  "display": "browser",
+  "background_color": "#0b2340",
+  "theme_color": "#0b2340",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
