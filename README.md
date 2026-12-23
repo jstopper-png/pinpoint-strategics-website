@@ -20,7 +20,7 @@ The site's Contact Us page supports a HighLevel-hosted form in an inline iframe,
 6. Open `assets/js/site-config.js` and set `highLevelFormUrl` to that URL, commit the change.
 7. Test a submission on the published site and verify that it appears under HighLevel **Sites > Forms > Submissions** (and CRM Contacts).
 
-Read **HIGHLEVEL_FORM_SETUP.md** for the complete instructions. The existing HTML form remains disabled unless a verified direct endpoint or email is provided.
+Read **HIGHLEVEL_FORM_SETUP.md** for the complete instructions. The supplied HighLevel form `cr6qSQZTqcHKjbKLvGfC` is now embedded directly in `contact.html` with the official HighLevel resizing script. Test a real submission and confirm CRM receipt and internal notifications.
 
 ## Connect pinpointstrategics.com
 
