@@ -3,6 +3,8 @@ window.PINPOINT_CONFIG = {
   contactEmail: '',
   phoneNumber: '',
   contactFormEndpoint: '',
+  // Paste the secure https://.../widget/form/... iframe URL from HighLevel > Form > Integrate > Embed.
+  highLevelFormUrl: '',
   linkedInUrl: '',
   companyLocation: ''
 };
