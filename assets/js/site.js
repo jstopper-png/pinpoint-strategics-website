@@ -5,7 +5,35 @@ document.querySelectorAll('[data-current-year]').forEach(el=>el.textContent=new 
 const email=document.querySelector('[data-contact-email-link]'),emRow=document.querySelector('[data-contact-email-row]'),phone=document.querySelector('[data-contact-phone-link]'),phRow=document.querySelector('[data-contact-phone-row]');
 if(email&&emRow&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(c.contactEmail||'')){emRow.hidden=false;email.href='mailto:'+c.contactEmail;email.textContent=c.contactEmail;}
 if(phone&&phRow&&c.phoneNumber){phRow.hidden=false;phone.href='tel:'+c.phoneNumber.replace(/[^\\d+]/g,'');phone.textContent=c.phoneNumber;}
-const f=document.querySelector('#contact-form');if(!f)return;
+const f=document.querySelector('#contact-form');
+const highLevelSlot=document.querySelector('#highlevel-form-slot');
+const formUrl=(c.highLevelFormUrl||'').trim();
+let trustedFormUrl=null;
+try {
+ if(formUrl){
+  const candidate=new URL(formUrl);
+  if(candidate.protocol==='https:' && /^\\/widget\\/form\\/[A-Za-z0-9_-]+\\/?$/.test(candidate.pathname)){
+   trustedFormUrl=candidate.href;
+  }
+ }
+} catch(_ignored) {}
+if(trustedFormUrl && highLevelSlot && f){
+ const iframe=document.createElement('iframe');
+ iframe.title='Pinpoint Strategics secure contact form';
+ iframe.src=trustedFormUrl;
+ iframe.className='highlevel-form-frame';
+ iframe.loading='eager';
+ iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ iframe.setAttribute('allow','clipboard-write');
+ highLevelSlot.hidden=false;
+ highLevelSlot.appendChild(iframe);
+ const privacy=document.createElement('p');
+ privacy.className='form-privacy';
+ privacy.textContent='Please do not submit classified, export-controlled, sensitive government, or other protected information.';
+ highLevelSlot.appendChild(privacy);
+ f.hidden=true;
+}
+if(!f || trustedFormUrl)return;
 const s=document.querySelector('#contact-submit'),n=document.querySelector('#form-config-notice'),m=document.querySelector('#form-status');let endpoint=(c.contactFormEndpoint||'').trim(),emailTo=(c.contactEmail||'').trim();
 const endpointOK=/^https:\/\//.test(endpoint),emailOK=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(emailTo);
 if(!endpointOK&&!emailOK){if(n)n.hidden=false;if(s){s.disabled=true;s.title='Configure a business email or form provider before accepting inquiries';}}
