@@ -1,61 +1,58 @@
-# Set up the Pinpoint Strategics HighLevel lead-capture form
+# Pinpoint Strategics | GoHighLevel website contact form
 
-## Status
+## Integration status
 
-- [x] GitHub Contact Us page contains an inline HighLevel form mounting area.
-- [x] Form loader code supports a secure HighLevel `/widget/form/<form-id>` URL.
-- [ ] Form needs to be **created in the Pinpoint Strategics HighLevel sub-account**.
-- [ ] Embed URL needs to be added to `assets/js/site-config.js`.
-- [ ] HighLevel notifications, CRM tagging, form submission and mobile appearance must be tested.
+- [x] GoHighLevel form created by business owner: **Pinpoint Strategics | Website Contact**
+- [x] Exact iframe embedded into `contact.html` on GitHub
+- [x] Form ID: `cr6qSQZTqcHKjbKLvGfC`
+- [x] Official HighLevel resizing script added: `https://link.msgsndr.com/js/form_embed.js`
+- [x] Frame layout metadata, consent metadata and advertised height (`1126`) retained
+- [x] Old inactive HTML contact form removed from the visible Contact page
+- [ ] Confirm GitHub Pages deployment has completed
+- [ ] Test submitting the published form through the custom-domain Contact page
+- [ ] Verify a test record arrives in HighLevel > Sites > Forms > Submissions and Contacts
+- [ ] Verify internal notification workflow sends to the correct recipient
+- [ ] Review appearance and scroll behavior at desktop and mobile sizes
 
-**The HighLevel account is not accessible from the tools in this conversation**, so a valid form ID, sender address, or connected workflow cannot be created or guessed.
+## Live form setup
 
-## 1. Build the real form in HighLevel
+The embedded form URL is:
 
-1. Open **Sites → Forms → Create New Form** in the Pinpoint Strategics sub-account. If your interface shows **Forms → Builder**, use that.
-2. Name it **Pinpoint Strategics | Website Contact**.
-3. Fields:
-   - **Full Name**: Required; maps to contact name.
-   - **Email**: Required; maps to contact email.
-   - **Organization / Company**: Optional.
-   - **Inquiry Type**: Required dropdown with Government agency, Prime contractor / teaming, Subcontractor partnership, General inquiry.
-   - **Message / Requirements**: Required, multiline.
-   - **Permission to contact**: Required checkbox using wording such as "I agree to be contacted about this inquiry."
-4. Add a note: **Please do not send classified, export-controlled, sensitive government, or protected personal information.**
-5. Style the form using Navy `#0B2340`, Gold `#B59154`, white background and dark charcoal text; use clear field labels and an accessible button.
-6. Use a short confirmation like **Thank you. We received your inquiry and will review it.** Do not promise a response deadline unless you commit to one.
-7. Save the form.
+`https://link.msgsndr.com/widget/form/cr6qSQZTqcHKjbKLvGfC`
 
-## 2. Set up inquiry tracking and notifications
+On the GitHub website it appears at:
 
-1. In HighLevel, open **Automation → Workflows → Create Workflow**.
-2. Trigger: **Form Submitted**, filtered to **Pinpoint Strategics | Website Contact**.
-3. Action: tag the contact `pinpoint-website-inquiry`.
-4. Action: **Internal Notification** to your actual designated company inbox or team member.
-5. Optional: branch by Inquiry Type to separate Agency, Prime Teaming and Subcontractor inquiries.
-6. Save/publish workflow. Send a test submission in HighLevel and verify it appears in **Sites → Forms → Submissions** and **Contacts**, and the notification goes to the correct recipient.
-7. Enable anti-spam controls if offered. Do not add API secrets to GitHub.
+- `https://pinpointstrategics.com/contact.html` once DNS and HTTPS are working
+- Or the GitHub Pages preview domain if the custom domain has not propagated yet
 
-## 3. Get the public embed URL
+The full form code supplied by the owner is embedded directly in `contact.html`, with its HighLevel companion JavaScript. The same URL is recorded in `assets/js/site-config.js` as documentation.
 
-1. Open the saved form and choose **Integrate → Embed**.
-2. Choose **Standard** (inline form), not a pop-up or sidebar.
-3. Click **Embed code → Copy code**.
-4. The returned HTML typically includes a line similar to `<iframe src="https://.../widget/form/FORM_ID" ...>`.
-5. Copy only the HTTPS `src` URL (which must include `/widget/form/`). If your new embed includes dynamic resizing or special attributes, copy the **entire embed code** and share it for precise integration.
+### How to test the integration
 
-## 4. Activate on GitHub
+1. Open **Contact Us** on the public website.
+2. Confirm that the embedded HighLevel form is visible and is not cut off. The frame starts at 1126px high; HighLevel's embed script can resize it.
+3. Send a test message using a real email address and a clear test marker in the message.
+4. Open HighLevel sub-account > **Sites > Forms > Submissions**. Locate the test submission from this form.
+5. Open **Contacts** to confirm contact creation or update.
+6. If an internal workflow exists, confirm the email/notification arrives at the desired inbox.
+7. Repeat briefly on a phone. Check fields, required consent, submit button and success message. If height or margins look wrong, update CSS and re-test.
 
-1. Open https://github.com/jstopper-png/pinpoint-strategics-website/blob/main/assets/js/site-config.js
-2. Edit `highLevelFormUrl: ''` to `highLevelFormUrl: 'https://[your-highlevel-widget-host]/widget/form/[your-form-id]'`.
-3. Commit the change to `main`. Do not modify the `contactFormEndpoint` unless setting up a different secure processor.
-4. The site will display the HighLevel form **in place of** the disabled static HTML form.
-5. Submit from the published site, check CRM Contacts and form submissions, and check internal notification delivery.
-6. Test at desktop and phone widths. If the form is cut off or includes a built-in auto-height script, supply the full HighLevel embed code so that sizing can be adjusted accurately.
+**Important:** The contact-form HTML and JavaScript are installed. A successful submission, CRM receipt, and notification have **not** yet been independently verified.
 
-**No live form can receive inquiries until the form URL is entered and a successful submission is verified.**
+### If notifications are not set up
 
-## Reference
+1. HighLevel > **Automation > Workflows > Create Workflow**.
+2. Add trigger **Form Submitted**, filtered to **Pinpoint Strategics | Website Contact**.
+3. Optionally tag contacts `pinpoint-website-inquiry`.
+4. Add **Internal Notification** for the real business inbox or HighLevel team member.
+5. Publish workflow and send a second test.
 
-- https://help.gohighlevel.com/support/solutions/articles/155000004549/
-- https://help.gohighlevel.com/support/solutions/articles/155000009336
+### Handling sensitive information
+
+Use this public contact form for general inquiries, not classified information, controlled technical data, or sensitive government records. Do not store API secrets in GitHub.
+
+### Future form changes
+
+If you change the form in HighLevel, update the exact iframe ID/src, all `data-form-id` and `data-layout-iframe-id` values in `contact.html`. If you replace it with a different form, also update `highLevelFormUrl` in `assets/js/site-config.js`.
+
+Reference: https://help.gohighlevel.com/support/solutions/articles/155000009336-integrate-tab-in-highlevel-s-form-survey-quizzes
