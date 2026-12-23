@@ -28,3 +28,8 @@
 
 /* HighLevel-hosted form: configured through site-config.js */
 .highlevel-form-slot{width:100%;min-height:360px}.highlevel-form-frame{display:block;width:100%;height:780px;min-height:500px;border:0;background:#fff}.form-card{scroll-margin-top:20px}@media(max-width:560px){.highlevel-form-frame{height:860px}}
+
+/* Real embedded Pinpoint Strategics HighLevel form (form ID cr6qSQZTqcHKjbKLvGfC). */
+.highlevel-form-slot{width:100%;min-height:1126px}
+.highlevel-form-slot .highlevel-form-frame{display:block;width:100%;height:1126px;min-height:1126px;max-width:100%;border:none;border-radius:8px;background:#fff}
+@media(max-width:560px){.highlevel-form-slot .highlevel-form-frame{height:1126px;min-height:1126px}}
