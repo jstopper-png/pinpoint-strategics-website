@@ -4,7 +4,7 @@ window.PINPOINT_CONFIG = {
   phoneNumber: '',
   contactFormEndpoint: '',
   // Paste the secure https://.../widget/form/... iframe URL from HighLevel > Form > Integrate > Embed.
-  highLevelFormUrl: '',
+  highLevelFormUrl: 'https://link.msgsndr.com/widget/form/cr6qSQZTqcHKjbKLvGfC',
   linkedInUrl: '',
   companyLocation: ''
 };
