@@ -25,3 +25,6 @@
 .contact-audience{display:grid;grid-template-columns:repeat(2,1fr)}.audience-panel{position:relative;isolation:isolate;color:#fff;background:#0b2340;min-height:300px;padding:50px clamp(30px,6vw,95px);display:flex;align-items:center}.audience-panel-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#0b2340,#173a5d)}.audience-panel:nth-child(2) .audience-panel-shade{background:linear-gradient(100deg,#183a58,#0b2340)}.audience-icon{font-size:36px;color:var(--gold)}.audience-content h2{font:900 21px var(--heading);text-transform:uppercase;margin:8px 0}.audience-content p{font-size:14px;max-width:450px}.audience-content .button{margin-top:12px}
 @media(max-width:850px){.footer-top{display:flex;flex-direction:column;align-items:flex-start}.values-grid article:nth-child(2){border:0}.vision-grid,.contact-audience{grid-template-columns:1fr}}
 @media(max-width:560px){.form-card{padding:22px}.audience-panel{min-height:235px;padding:38px 25px}.values-grid article{padding:15px 10px}.footer-links{gap:16px}}
+
+/* HighLevel-hosted form: configured through site-config.js */
+.highlevel-form-slot{width:100%;min-height:360px}.highlevel-form-frame{display:block;width:100%;height:780px;min-height:500px;border:0;background:#fff}.form-card{scroll-margin-top:20px}@media(max-width:560px){.highlevel-form-frame{height:860px}}
