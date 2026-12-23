@@ -1,48 +1,78 @@
-# Connect pinpointstrategics.com to GitHub Pages
+# Connect pinpointstrategics.com — HighLevel DNS to GitHub Pages
 
-**Target:** https://pinpointstrategics.com  
-**Repository:** jstopper-png/pinpoint-strategics-website
+**Website host:** GitHub Pages  
+**DNS manager:** GoHighLevel (as confirmed by the domain owner)  
+**Preferred public URL:** https://pinpointstrategics.com  
+**Repository:** https://github.com/jstopper-png/pinpoint-strategics-website
 
-The website is currently hosted on GitHub Pages. Adding the custom domain requires **both** GitHub Pages settings and your domain's DNS provider. The code repository does not give us access to DNS; no DNS change has been made by this guide.
+## Status
 
-## Recommended configuration
+- [x] GitHub Pages static website and main branch are in place.
+- [x] Root `CNAME` file in this repository is set to `pinpointstrategics.com`.
+- [ ] In GitHub **Settings → Pages**, save **Custom domain** = `pinpointstrategics.com` (confirm it is visible in that field).
+- [ ] Enter the DNS records below in the **purchased-domain DNS manager in HighLevel**.
+- [ ] Wait for DNS check and certificate and turn on **Enforce HTTPS**.
+- [ ] Confirm root and www resolve and all pages/forms load.
 
-Use the root domain **pinpointstrategics.com** as the primary URL, and redirect **www.pinpointstrategics.com** to it using GitHub's built-in redirect behavior.
+The GitHub repository can be changed from ChatGPT's GitHub connection, **but the HighLevel DNS account is not connected to this chat**. The A/CNAME DNS records must be saved in HighLevel by someone with access. Please do not assume the domain is already live based on this checklist.
 
-### 1. Protect and configure your domain in GitHub
+## 1. Save domain inside GitHub Pages first
 
-1. Open https://github.com/settings/pages and consider verifying the domain you own. GitHub provides a DNS TXT record for domain verification.
-2. Open https://github.com/jstopper-png/pinpoint-strategics-website/settings/pages
-3. Under **Custom domain**, enter `pinpointstrategics.com` (without `https://`) and select **Save**.
-4. GitHub will create a `CNAME` file in the publishing branch when using `Deploy from a branch`.
-5. If GitHub reports that the domain is already configured on another repository, resolve that conflict rather than bypassing the warning.
+1. Visit https://github.com/jstopper-png/pinpoint-strategics-website/settings/pages.
+2. Check **Build and deployment** is **Deploy from a branch**, with `main` and `/(root)`.
+3. Under **Custom domain**, enter `pinpointstrategics.com` (without `https://`) and click **Save**.
+4. Confirm the root `CNAME` file says only `pinpointstrategics.com`.
+5. If GitHub offers domain ownership verification, use its exact TXT verification value at the DNS manager (recommended).
 
-### 2. Update DNS at the domain's DNS provider
+## 2. In HighLevel, open Purchased Domains DNS settings
 
-Create **four A records** for the root/apex (`@`) that point to GitHub Pages:
+1. Log into the **Pinpoint Strategics sub-account** where you manage/purchased the domain.
+2. Open **Settings → Domains → Purchased Domains**.
+3. Find **pinpointstrategics.com** and select **Configure** or **Manage**.
+4. Choose **Add Record / Manage DNS records**. Do **not** select **Connect this domain → Website**: that connects it to a **HighLevel-hosted website**, whereas this website is hosted on **GitHub Pages**.
+5. Copy or screenshot the full existing DNS zone before modifying anything, especially mail and verification records.
 
-| Type | Host / Name | Value |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | jstopper-png.github.io |
+If `pinpointstrategics.com` is absent from Purchased Domains, the actual DNS may be managed at the registrar/nameserver provider even if the domain is linked inside HighLevel. Confirm the authoritative DNS manager before editing records. The table below remains the GitHub target values.
 
-Use a TTL such as 3600 seconds if your provider asks. `www` must point to `jstopper-png.github.io` **not** `jstopper-png.github.io/pinpoint-strategics-website`. If your provider supports ALIAS/ANAME at the apex, follow its recommended configuration rather than creating conflicting records.
+## 3. Set the GitHub Pages website DNS records
 
-**Important:** Keep all MX records and email verification TXT/CNAME records (SPF, DKIM, DMARC, Microsoft 365, Google Workspace, etc.) intact. Remove or replace only conflicting WEBSITE A/AAAA/CNAME records for `@` or `www`. Do not edit nameservers unless you intend to migrate the entire DNS zone. Do not create wildcard (*) records for GitHub Pages.
+| Type | Name / Host | Value / Target | Notes |
+| --- | --- | --- | --- |
+| A | @ | 185.199.108.153 | GitHub Pages apex server |
+| A | @ | 185.199.109.153 | GitHub Pages apex server |
+| A | @ | 185.199.110.153 | GitHub Pages apex server |
+| A | @ | 185.199.111.153 | GitHub Pages apex server |
+| CNAME | www | jstopper-png.github.io | No URL scheme, slash or repository name |
 
-### 3. Confirm HTTPS and redirects
+Use a reasonable TTL such as 3600 seconds if a value is required. HighLevel may use an empty Name field or `@` for the apex; follow the UI's host syntax.
 
-1. Return to **Settings > Pages**. Verify the custom domain is recognized.
-2. Allow time for DNS propagation and the HTTPS certificate; DNS changes can take up to 24 hours.
-3. Check **Enforce HTTPS** when available.
-4. Visit `https://pinpointstrategics.com`, `https://www.pinpointstrategics.com`, `https://pinpointstrategics.com/about.html`, and `https://pinpointstrategics.com/contact.html`.
-5. Confirm that `www` redirects to your preferred apex domain, all assets load, and the lock icon shows a secure connection.
+**Important:** GitHub explicitly supports **four A records for the same `@` host**. While HighLevel warns that multiple conflicting apex A records can break HighLevel-hosted sites, **these four matching GitHub Pages destinations are intentional**. Remove only *other conflicting* `@` A records, `@` AAAA records pointed at non-GitHub servers, or `www` CNAME/A records serving an old website. Do not add both a `www` A and `www` CNAME. Preserve all MX, SPF, DKIM, DMARC, TXT, mail-sending and verification records.
 
-### Safety / rollback
+Do not copy a website-target CNAME or A record provided for HighLevel Sites. The main site is hosted by GitHub Pages and HighLevel is used only for DNS management and CRM.
 
-Before changing DNS, take a screenshot or export of the existing DNS zone in case this domain currently hosts another website or business mail. If the current site is important, plan a short cutover. If GitHub's DNS check fails, do not delete unrelated mail records.
+## 4. Check GitHub Pages, HTTPS and redirects
 
-Official source: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+1. Open https://github.com/jstopper-png/pinpoint-strategics-website/settings/pages and let GitHub complete its **DNS check**.
+2. After the certificate is ready, enable **Enforce HTTPS**.
+3. Test:
+   - https://pinpointstrategics.com
+   - https://www.pinpointstrategics.com (should redirect to the apex hostname)
+   - https://pinpointstrategics.com/about.html
+   - https://pinpointstrategics.com/contact.html
+4. Check browser security lock, navigation, mobile layouts, images and contact form after the HighLevel form is set up.
+5. DNS propagation and certificate provisioning can take up to 24 hours. Do not continuously remove and recreate records while the checks are in progress.
+
+## 5. Troubleshooting
+
+- **404 / wrong website:** Verify that **Custom domain** in GitHub Pages matches exactly and that HighLevel DNS has no conflicting old website IPs.
+- **www not working:** Verify `www` is a CNAME to `jstopper-png.github.io` (no path).
+- **HTTPS not available:** Check root A records and any stale AAAA / CNAME records; let the certificate issue.
+- **Email stops working:** Restore the previous MX/TXT/CNAME email records and recheck DNS; website A records should not require changing email records.
+- **HighLevel still shows an older site:** A HighLevel website/domain mapping or old DNS destination may still be active; do not use `Connect this domain` for the GitHub site.
+- **GitHub Pages preview redirects before DNS is configured:** Once GitHub's custom domain is set, old `github.io` links may redirect to the custom domain. Complete DNS first, or temporarily remove the custom domain in GitHub Pages if you need to use only the GitHub preview URL.
+
+## Sources (official)
+
+- HighLevel: https://help.gohighlevel.com/support/solutions/articles/155000004674
+- GitHub Pages: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+- GitHub HTTPS: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
