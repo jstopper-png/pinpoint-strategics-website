@@ -12,7 +12,7 @@ let trustedFormUrl=null;
 try {
  if(formUrl){
   const candidate=new URL(formUrl);
-  if(candidate.protocol==='https:' && /^\\/widget\\/form\\/[A-Za-z0-9_-]+\\/?$/.test(candidate.pathname)){
+  if(candidate.protocol==='https:' && candidate.pathname.startsWith('/widget/form/') && /^[A-Za-z0-9_-]+$/.test(candidate.pathname.slice('/widget/form/'.length).replace(/\/$/,''))){
    trustedFormUrl=candidate.href;
   }
  }
